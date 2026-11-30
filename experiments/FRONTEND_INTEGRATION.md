@@ -1,154 +1,120 @@
 # CineMatch frontend integration
 
-19 November 2026. Mikkel selected the campaign winner and explicitly requested its integration into the iOS app at `peter/CineMatch`. The frontend now wires Swipe, Search, onboarding and recommendations to the conditional-neighbour model and one catalogue of **8,937 verified TMDB movies**. The frozen experiment artifact and its learned graph remain unchanged. This is a local source integration; an iOS build/device run still requires Xcode.
+The integration completed on **19 November 2026** connects Swipe, Search, onboarding and recommendations in `peter/CineMatch` to the conditional-neighbour model and a catalogue of **8,937 IMDb-verified TMDB movies**. The frozen training graph is unchanged. Portable Python and Swift checks passed; a full iOS build, device testing and authenticated backend writes were not validated. The exported legacy bridge also has a known identity collision described below.
 
-Live verification checked all 9,014 unambiguous linked entries. The final policy requires MovieLens and TMDB to agree on IMDb identity: 8,937 passed, while 61 returned unavailable, 15 had conflicting IMDb IDs and one lacked sufficient confirmation. The three missing links and four duplicate-ID rows were excluded before requests. The [verification report](integration/tmdb_verification_report.json), [legacy mapping report](integration/legacy_mapping_verified.json), [frontend integration contract](../../peter/CineMatch/ml/conditional_knn/INTEGRATION.md) and [export manifest](../../peter/CineMatch/ml/conditional_knn/manifest.json) contain the reproducible evidence. The frontend bundle retains 9,021 graph nodes and 902,100 edges, with 3,789 conservative translations from the previous Letterboxd catalogue.
+## Active model and app flow
 
-The selected artifact is `artifacts/experiments/cm-20261119-full-knn-conditional/model/model.npz`: positive conditional neighbours, 100 stored neighbours per movie, shrinkage 10, trained on the full training population. It contains 9,021 movies and 902,100 directed edges. Its final-holdout NDCG@5 was 0.485361 against popularity's 0.380212, a 27.66% relative gain. See [campaign review](CAMPAIGN_REVIEW.md) and [frozen final result](final-results/cinematch-systematic-20261119.json).
+The selected artifact is [`cm-20261119-full-knn-conditional/model/model.npz`](../artifacts/experiments/cm-20261119-full-knn-conditional/model/model.npz): positive conditional neighbours, shrinkage 10 and 100 stored neighbours per movie. Its final-holdout NDCG@5 was **0.485361**, versus popularity's **0.380212** (27.66% relative improvement). These are historical-rating retrieval results, not measured improvements in app satisfaction or decision time. See the [campaign review](CAMPAIGN_REVIEW.md) and [frozen final result](final-results/cinematch-systematic-20261119.json).
 
-## What the app currently runs
+| Export property | Recorded value |
+| --- | --- |
+| Model version | `cm-20261119-full-knn-conditional+tmdb-eba502308c73` |
+| Graph | 9,021 MovieLens nodes; 902,100 directed edges |
+| Eligible app movies | 8,937 unique TMDB IDs |
+| Legacy bridge | 3,789 Letterboxd-to-TMDB mappings, including the unresolved collision below |
+| JSON bundle size | 22,984,443 bytes |
 
-Swipe, Search and Today all use `container.swipe`, now backed by the conditional-neighbour model, verified movie data service and supported-opinion adapter. Before integration this property loaded Anton's Letterboxd model. The hidden MF implementation remains available as historical code; replacing its bundle does not affect the active screens.
+The [export manifest](integration/ios_export_manifest.json) records the source NPZ SHA-256 `1b7a90f95036324bf87502032b662e846d955decee39d538bffe2eac4dbbf8ba` and bundle SHA-256 `a4bc91bd5796cbc04d9789657e9a6985202f421f6ff7caeafd8c2b2b64c89085`, plus verification and catalogue hashes. The frontend copy is in [`ml/conditional_knn/manifest.json`](../../peter/CineMatch/ml/conditional_knn/manifest.json); the [integration contract](../../peter/CineMatch/ml/conditional_knn/INTEGRATION.md) documents the bundle schema and fixtures.
 
-The campaign compared the selected model against MF and popularity. It did not establish an advantage over Anton's previous model in the app.
-
-The active flow is:
+The active screens use `container.swipe`, backed by the conditional model, shared catalogue and supported-opinion adapter:
 
 ```text
-Swipe, Search and recommendation feedback
-                  |
-        Stored numeric movie verdicts
-                  |
-     New conditional-neighbour service
-                  |
-         Ranked movie candidates
-                  |
-  Existing streaming filter and daily pick
-                  |
-              Today screen
+Swipe / Search / recommendation feedback
+    -> stored numeric verdicts
+    -> supported TMDB opinions
+    -> on-device conditional ranking
+    -> streaming filter and daily pick
+    -> recommendations
 ```
 
-Supabase can continue handling login, opinions and recommendation events. TMDB can continue supplying posters and Danish streaming availability. Model scoring can run on the phone without a Python or ML server. Current recomputation still reads opinions from Supabase; local scoring alone does not make this flow fully offline.
+[AppContainer](../../peter/CineMatch/CineMatch/App/AppContainer.swift) and [MainTabView](../../peter/CineMatch/CineMatch/App/MainTabView.swift) contain the wiring. Supabase supplies authentication, stored opinions and recommendation events; TMDB supplies posters and Danish streaming availability. Scoring is local, but recomputation reads opinions from Supabase, so the complete flow is not offline. The older `OnDeviceRecommender` and MF implementation remain historical alternatives rather than the active scorer.
 
-Sources: [AppContainer](../../peter/CineMatch/CineMatch/App/AppContainer.swift), [MainTabView](../../peter/CineMatch/CineMatch/App/MainTabView.swift), [RecommendationService](../../peter/CineMatch/CineMatch/Core/Services/Protocols/RecommendationService.swift).
+The original selection campaign compared conditional neighbours with MF and popularity. The [later matched comparison](comparisons/app-model-comparison-20261119-v1/REPORT.md) refitted conditional neighbours and Anton's updated rating model on a shared 3,788-film catalogue, yielding NDCG@5 of 0.584141 and 0.380903 respectively. It did not replace or evaluate the unchanged production bundles under live app conditions.
 
-## Preserve the tested scoring rule
+## Scoring and rating contract
 
-Do not load the new graph into the existing `OnDeviceRecommender`. That scorer caps likes at 25, combines mean and maximum similarity, adds a quality bonus, limits candidates to reached neighbours and removes duplicate titles. Those operations change the selected algorithm.
-
-The new scorer must reproduce [score_neighbors](campaign_neighbors.py):
+The [Swift scorer](../../peter/CineMatch/CineMatch/Core/ML/ConditionalNeighborRecommender.swift) implements [score_neighbors](campaign_neighbors.py):
 
 ```text
 score[candidate] = sum(max(rating[seed] - 3, 0)
                        * stored_weight[seed, candidate])
 ```
 
-Keep all catalogue positions, including zero-score candidates. Use stored directed weights without symmetrising or renormalising them. If the complete score vector is zero, use training rating counts; this fallback happens before watched exclusions. Then exclude every seen movie, sort by descending score, and break ties in original MovieLens catalogue order. Preserve numeric precision and deterministic seed order through the export and Swift implementation. Do not add a popularity blend, quality bonus or title-based deduplication to the core scorer.
-
-The existing verdict buttons already supply compatible values:
-
-| Verdict | Saved value | Contribution to the model | Exclude as watched |
+| Verdict | Saved value | Model weight | Exclude as watched |
 | --- | ---: | ---: | --- |
-| Haven't seen | 0 | Not a rating | No |
+| Haven't seen | 0 | Not passed as a rating | No |
 | Horrible | 1 | 0 | Yes |
 | Bad | 2 | 0 | Yes |
 | Neutral | 3 | 0 | Yes |
 | Great | 4 | 1 | Yes |
 | Fantastic | 5 | 2 | Yes |
 
-Pass numeric verdicts rather than only `likedMovieIDs`, which loses the Great/Fantastic distinction. Dislikes affect watched exclusion but do not subtract scores in this selected model. Keep the current five-positive onboarding gate for the first integration, counting only films recognised by the new model. The core scorer should still support and test the no-signal fallback. Half-star controls are not required.
+All original graph positions and directed weights are retained, including zero-score candidates. If the complete score vector is zero, training rating counts replace it **before** watched exclusions. Eligibility and watched filters precede sorting by descending score, with original catalogue order breaking ties. The export preserves stored Float32 weights as JSON numbers; Python and Swift accumulate in Double with the same input order. Scores are ranking values, not predicted stars or match percentages.
 
-Confirm migration `0006_neutral_verdict.sql` has been applied to the connected database before interpreting historical verdicts: it moves old Great=3 entries to Great=4. Its presence in the repository does not confirm deployment. Existing conversion of historical half-stars rounds them into verdicts; preserving their original fractional weights would require retaining the original numeric ratings.
+The [recommendation service](../../peter/CineMatch/CineMatch/Core/Services/Local/ConditionalNeighborRecommendationService.swift) requires five supported positive ratings and returns 50 candidates. It uses numeric verdicts, preserving the distinction between Great and Fantastic. The older scorer's 25-like cap, mean/maximum combination, quality bonus and title deduplication are not part of this algorithm. The core scorer separately supports no-signal fallback.
 
-Sources: [current scorer](../../peter/CineMatch/CineMatch/Core/ML/OnDeviceRecommender.swift), [Verdict](../../peter/CineMatch/CineMatch/Core/Models/Verdict.swift), [TasteSignal](../../peter/CineMatch/CineMatch/Core/Models/TasteSignal.swift). Parts of `docs/ml_contract.md` still describe obsolete verdict values and server behaviour; update that contract during implementation.
+The presentation layer selects a daily pick and ten results, expandable to twenty, and filters candidates by streaming service. A pool of 50 does not guarantee enough streaming matches. Requesting further candidates when that pool is exhausted remains a separate integration improvement. Displayed order can also differ from model order through daily-pick promotion.
 
-## How to investigate negative ratings
+## Movie identities and stored opinions
 
-Bad ratings contain information worth preserving. Their zero contribution in the selected scorer is a limitation of that particular model, not a recommendation to discard dislikes. The graph was learned from people who liked pairs of films. Disliking one film does not necessarily imply disliking the films its fans liked, so negative evidence needs its own evaluation.
+MovieLens IDs and positions identify internal graph nodes; TMDB IDs identify app-facing movies, opinions, posters and events. Catalogue membership and identity verification are separate: finding a film in MovieLens does not mean the selected model supports it.
 
-The campaign did test signed weights, where ratings below three subtract neighbour contributions. On the sample cosine graph, validation NDCG@5 fell from 0.463983 to 0.435832. The audit also found 16 users whose candidate scores contained negatives but no positives: unrelated zero-score films occupied all 80 top-five slots according to catalogue order. This tested rule failed; it does not establish that every use of dislikes fails, or that the result transfers to the selected full conditional graph. See [signed experiment](records/cm-20261119-knn-signed.json) and [screening audit](campaigns/cinematch-systematic-20261119-screening-audit.json).
+The completed [TMDB verification report](integration/tmdb_verification_report.json) uses policy `tmdb-movie-matching-imdb-v2`. Of 9,021 graph entries, three lacked links and four belonged to duplicate-TMDB groups. The remaining 9,014 entries were checked live: 8,937 matched IMDb identity, 61 were unavailable, 15 had conflicting IMDb IDs and one lacked confirming evidence. No unresolved network failures remained in the exported report. Exclusions affect app eligibility without removing graph nodes. Verified TMDB identity does not establish Danish streaming availability.
 
-A follow-up experiment should keep the selected model as its unchanged baseline, test a separately controlled negative penalty, and define sensible popularity-based behaviour when positive evidence is absent. Penalty strength must be chosen on validation data rather than assigning dislikes equal and opposite influence by intuition. Neutral and unseen answers should contribute no negative evidence. Measure both recovery of liked films and recommendations of films actually rated badly; unrated targets must remain unknown. If reusing co-like edges for penalties remains weak, a further candidate can learn associations from explicit low ratings, accounting for which films users actually rated.
+New opinions and events use the existing `stars` TMDB namespace. The [supported-opinion adapter](../../peter/CineMatch/CineMatch/Core/Services/Local/SupportedCatalogueTasteSignalService.swift) translates legacy `swipe` and `search` Letterboxd records on read and selects the latest supported verdict per movie. Original records and timestamps are preserved; unresolved records remain available for later recovery. No bulk user migration was performed. Daily picks use `dailyPick.tmdb.knn.v1.<user>`; the one-time transition preserves answered-day/streak history without reusing old Letterboxd movie references.
 
-This is a model change to validate separately from the frontend integration. Any replacement should preserve the original winner and use fresh confirmation data; the already inspected final holdout must not become a tuning set. No new negative-rating variant has been trained or evaluated as part of this integration overview.
+**Known legacy collision:** the shipped bridge maps both Letterboxd **1001148** (*Missing*, 2023) and **1020663** (*The Missing*, 2023) to TMDB **768362** / MovieLens **282843**. These are distinct films. The [comparison data preparation](prepare_app_comparison.py) rejects 1020663 using runtime and plot evidence, but that correction has not been applied to the production exporter or bundle. Article-normalized title/year agreement is therefore insufficient for this legacy entry, even though the target MovieLens-to-TMDB identity is verified. See the [comparison data audit](comparisons/app-model-comparison-20261119-v1/data_audit.json) and [exported legacy mapping record](integration/legacy_mapping_verified.json). Correct the bridge before treating all 3,789 translations as reliable.
 
-## Make movie identity consistent
+Historical verdict interpretation also depends on [`0006_neutral_verdict.sql`](../../peter/CineMatch/Supabase/migrations/0006_neutral_verdict.sql), which moves old Great=3 entries to Great=4. Its presence does not establish deployment. Existing half-star conversion rounds to verdicts; retaining fractional evidence would require the original numeric ratings. [Verdict](../../peter/CineMatch/CineMatch/Core/Models/Verdict.swift) and [TasteSignal](../../peter/CineMatch/CineMatch/Core/Models/TasteSignal.swift) define the current values.
 
-Use TMDB IDs for app-facing movies, stored opinions, posters and events. Keep the frozen MovieLens IDs and original graph positions internally, with an explicit mapping at the boundary. An integer alone cannot identify which ID system it belongs to.
+### Historical identity audit
 
-The active Anton bundle contains 8,000 Letterboxd IDs and no populated TMDB IDs. The local `extra_data/id_mapping.csv` provides the following catalogue coverage:
+The earlier [identity audit](integration/identity_audit_summary.json) is a structural, **unverified** snapshot; its `live verification unperformed` status predates the completed sweep above. It examined the previous 8,000-film Letterboxd bundle:
 
-| Mapping condition | Current app films |
+| Historical mapping condition | Films |
 | --- | ---: |
 | Any MovieLens mapping | 5,700 |
-| A unique mapping into the selected 9,021-film model | 3,347 |
-| Of those, exact title and year | 3,275 |
-| Of those, a year-offset match | 72 |
+| Unique mapping into the selected model | 3,347 |
+| Of those, exact title/year | 3,275 |
+| Of those, year-offset matches | 72 |
+| Mapped to MovieLens but outside the model | 2,353 |
+| No existing mapping | 2,300 |
 
-These are catalogue counts, not measured recovery of actual users' opinions. Even an exact title/year match needs identity checks; the 72 year-offset matches warrant particular review. `extra_data/merged_datasets.csv` also contains TMDB links and metadata, but should not be treated as an automatically verified identity registry.
+Among the 2,300 unmapped films, [candidate generation](integration/identity_mapping_candidates.json) found 645 possible links into the model, 74 outside it, one ambiguous title/year key and 1,580 unmatched films. Those candidates were not accepted identities or measured recoveries of user opinions. The raw MovieLens catalogue had 87,585 entries, of which 87,461 had TMDB links; the selected model had 9,018 links representing 9,016 distinct TMDB IDs. These link counts must not be substituted for the final 8,937 verified movies.
 
-The gap divides into two different cases: 2,353 films already map to MovieLens but fall outside the selected model, while 2,300 have no entry in the current mapping. Repairing links can recover some of the second group. It cannot add graph rows for the first group. The 9,021-film catalogue originally required at least ten ratings among the initial 10,000 sampled training users; full-data experiments deliberately retained it for comparable evaluation. See [data preparation](../src/cinematch/data.py) and [campaign catalogue checks](campaign_common.py).
+The selected 9,021-film catalogue originally required at least ten ratings among 10,000 sampled training users. Full-data experiments retained it for comparability; see [data preparation](../src/cinematch/data.py) and [catalogue checks](campaign_common.py). Expanding it requires a separately trained and evaluated model.
 
-The app should use the new model's full supported catalogue, not only its intersection with the old Letterboxd bundle. Use a shared movie registry keyed by TMDB movie ID, with explicit Letterboxd/MovieLens source IDs, mapping provenance and verification state. Model membership should be recorded separately from identity. New onboarding choices should come from supported movies. Broader Search can store opinions on unsupported movies if desired, but must not imply those opinions already affect this model.
+## Verification and export prerequisites
 
-Repair legacy links using title-convention normalization as candidate generation, then verify identity through available external IDs and metadata. Common differences such as `The Dark Knight` versus `Dark Knight, The` can hide real overlap. Preserve all original opinions while migrating verified links; show returning users additional supported onboarding choices only if their recovered positive inputs are insufficient. An expanded-catalogue model is a separate retraining and validation task, not an ID conversion.
+Run verification/export from the ML repository with its dependencies installed and the recorded source files available:
 
-The [reproducible identity audit](audit_frontend_identity.py) finds **645 additional unverified candidate links into the selected model** among the 2,300 unmapped films. It normalizes Unicode, punctuation and English article placement, requires the same year, and checks uniqueness against the entire MovieLens catalogue before testing model membership. Another 74 candidates fall outside the model, one title/year key is ambiguous, and 1,580 have no match under this limited rule. See the [audit summary and input checksums](integration/identity_audit_summary.json) and [candidate links](integration/identity_mapping_candidates.json). Every generated candidate is explicitly unverified and unaccepted; these files do not migrate users or change the accepted mapping.
+- The exact selected NPZ, MovieLens `movies.csv` and `links.csv`.
+- The sibling frontend at `../peter/CineMatch`, including its old `cinematch_model.json`, and `../extra_data/id_mapping.csv` for the legacy bridge.
+- The verification cache/report under `experiments/integration/`. Live refresh requires `TMDB_READ_ACCESS_TOKEN` or `TMDB_API_KEY`, or the frontend's ignored `Secrets.plist`.
 
-The selected MovieLens catalogue has three missing/invalid TMDB links and four rows in duplicate-TMDB groups. Excluding every problematic row leaves 9,014 structurally unique mappings. That does not by itself verify movie identity or movie-only eligibility. Preserve all 9,021 internal graph positions and record serving eligibility separately while resolving these cases. Do not silently merge nodes or alter the frozen training artifact.
+```sh
+.venv/bin/python experiments/verify_tmdb_catalogue.py
+.venv/bin/python experiments/export_conditional_ios.py
+```
 
-The implementation uses the existing `stars` TMDB storage namespace for new opinions and events. Its name is historical; model versions identify the scorer. The supported-opinion adapter translates legacy `swipe` and `search` Letterboxd records on read, preserves original records and timestamps, and selects the latest supported verdict per movie. Unresolved opinions remain in their source stores for later recovery. No existing integers are reinterpreted as a different ID system, and no bulk database migration is performed.
+These commands refresh verification and write export artifacts; they are not required merely to inspect the submitted bundle. The default cache/report age limit is **seven days**, so the retained 19 November evidence cannot indefinitely support a new default export. `--cached-only` reclassifies fresh cached responses without credentials; expired or unresolved responses cannot produce a complete report. Authentication failures stop verification, and temporary request failures are not treated as missing films.
 
-Daily picks now use `dailyPick.tmdb.knn.v1.<user>`. A one-time local transition preserves answered-day/streak history from the old key while leaving its Letterboxd movie references behind. Old storage remains intact, and a marker prevents old progress from returning after an explicit reset. Historical event identifiers stay associated with their original pipeline/model; new queued events capture their originating user.
+The exporter checks the exact selected-model checksum, source-file checksums, complete aligned verification rows, recent API timestamps, retained identity evidence and unique eligible TMDB IDs. It writes the production JSON, manifest and eight reference profiles without retraining or reading holdout profiles. The [verifier](verify_tmdb_catalogue.py), [exporter](export_conditional_ios.py) and [frontend contract](../../peter/CineMatch/ml/conditional_knn/INTEGRATION.md) describe the command options and test-only fixtures.
 
-## Restricting the app to model movies verified in TMDB
+## Recorded validation and remaining work
 
-An app catalogue defined as the intersection of the selected model and verified TMDB movie records addresses unsupported new inputs without retraining. Start from the selected 9,021 entries, not the complete MovieLens dataset: a film can exist in MovieLens without belonging to this trained model.
+The [19 November validation record](integration/frontend_validation.json) reports:
 
-The local `links.csv` gives the following coverage. These are positive integer identifiers, not results of live TMDB lookups.
-
-| Scope | MovieLens entries | With a TMDB link | Missing or invalid link |
-| --- | ---: | ---: | ---: |
-| Selected trained model | 9,021 | 9,018 | 3 |
-| Complete local MovieLens 32M catalogue | 87,585 | 87,461 | 124 |
-
-The selected model's linked rows represent 9,016 distinct TMDB IDs because two pairs share an ID. Excluding all four rows in those pairs gives **9,014 unambiguous linked candidates**. This is a conservative starting set, not a live-verified final app count. A missing link does not prove a film is absent from TMDB. The complete dataset's link coverage is 99.86%; its entries are not automatically supported by this model. The [audit summary](integration/identity_audit_summary.json) now records both scopes and explicitly marks live verification as unperformed.
-
-1. Join the selected model's MovieLens IDs to `links.csv` and exclude unresolved or ambiguous mappings from the first app catalogue.
-2. Verify each remaining TMDB movie record exists and identifies the intended film. Record confirmed failures separately from temporary network or service failures. TMDB movie existence does not establish Danish streaming availability.
-3. Export one eligible catalogue containing the public TMDB ID, internal MovieLens ID and original model position, plus display metadata. Keep all frozen graph positions and weights intact; eligibility is a separate filter.
-4. Make Swipe, Search, onboarding and recommendation displays use that catalogue. Rank eligible output candidates from the full score vector rather than filtering only an already truncated list.
-5. Migrate or filter previously saved opinions and check catalogue membership inside the recommendation service. Translate accepted TMDB IDs to original model positions there. UI restriction alone cannot protect against old saved records or stale app versions.
-
-With these rules, every input accepted by the scorer is supported by the selected model, and every displayed recommendation has passed the chosen TMDB eligibility check. Film identities still need a lookup table because the app and model use different identifiers. Supporting the two duplicate pairs later requires an explicit policy for input assignment and watched exclusions, rather than duplicating one opinion across both graph nodes.
-
-Reference contracts: [MovieLens link identifiers](https://files.grouplens.org/datasets/movielens/ml-32m-README.html#links-data-file-structure-linkscsv) and [TMDB movie details by ID](https://developer.themoviedb.org/reference/movie-details). The live sweep and frontend catalogue change are now complete, with the final results recorded at the beginning of this document. Production eligibility requires matching IMDb IDs; title/year agreement alone is insufficient.
-
-## Implementation boundaries
-
-The implemented components and their responsibilities are listed below. Exact file names and the current schema are in the frontend integration contract linked above.
-
-| Area | Work |
+| Check | Result and boundary |
 | --- | --- |
-| ML exporter | Export the frozen graph, original catalogue order, training counts, MovieLens/TMDB mapping, serving eligibility, titles and genres. Include format/model versions, source checksum and reference scoring cases. Measure the exported size; the 3.41 MB NPZ is not an iOS JSON size estimate. |
-| `Core/ML` | Add a dedicated conditional-neighbour file type, cached store and scorer. Validate dimensions, index bounds, unique public identities and finite weights. Keep all-catalogue scoring separate from serving filters. |
-| Local recommendation service | Read current numeric opinions, map recognised IDs, exclude all seen films and return candidates using the existing `RecommendationService` protocol. Use a distinct model version and record usable input counts. |
-| Movie data service | Supply supported onboarding films, title lookup and full-catalogue Search. Implement Search explicitly: the default search method only searches whatever `allTitles()` returns, which can be an onboarding subset. |
-| Persistence | Add the identity namespace/migration, preserve old opinions, account for unknown films and handle daily-pick references. A new pipeline value also requires updating database constraints and Swift enums. |
-| `AppContainer` and `MainTabView` | Wire all three active screens to the new movie, signal and recommendation services. Do not switch only the hidden MF pipeline or only Today. |
-| Explanations and documentation | Use “Based on your ratings,” or name a genuinely contributing seed. Do not inherit director/theme explanations from Anton's content model. Update the app's model contract and bundle documentation. |
+| Python repository suite | 73 passed, including verification and export checks |
+| Portable Swift checks | 34 passed across seven suites, including eight production Python/Swift profiles; compiled actual scorer/services/view model/remote adapters with Supabase 2.55.3 |
+| Backend schema read | Expected endpoints responded to zero-row requests; no user records returned |
+| Full iOS build and device checks | Not performed; Xcode and iOS simulator SDK were unavailable during this validation |
+| Authenticated writes and SQL constraints | Not tested or inspected |
 
-The existing `MFModelStore`, `MFRecommendationService` and `MatrixFactorizationTests` offer useful patterns for loading, opinion mapping, versioned events and Python-to-Swift reference cases. Reuse the structure, not the matrix-factorisation scoring formula. Current cards do not display a match percentage; retain raw scores for ranking and logs.
+The portable Swift runner is `python3 ml/conditional_knn/check_swift.py --with-supabase` from the frontend repository. Its passing result is not a full SwiftUI app build or a measured device-performance result.
 
-The service currently returns 50 candidates. Today displays a daily pick plus ten results, expandable to twenty, and scans candidates in rank order for streaming matches. Keep that presentation layer initially, including separate model rank and displayed-position logging. If streaming filtering exhausts the candidate pool, request more candidates from the same ranking instead of changing model weights. Daily-pick promotion can deliberately change displayed order.
+Remaining integration work is to correct the known legacy collision, verify migration deployment and authenticated writes, build and test the complete app in Xcode, and measure device loading, memory and scoring. End-to-end checks should cover rating correction, restart/account changes, daily picks and streaming-filter exhaustion. A live evaluation must measure choice, decision time and enjoyment under users' own onboarding inputs; offline gains do not establish those outcomes.
 
-## Implementation and verification order
-
-1. Produce the identity report and export contract. Decide how unresolved mappings are represented and how existing opinions are preserved before switching storage.
-2. Export the selected model and Python reference cases without retraining or changing its frozen artifact. Cover mixed Great/Fantastic ratings, dislikes, unknown IDs, zero-signal fallback, watched exclusions and ties.
-3. Implement the Swift scorer and compare ordered IDs and numeric scores with those reference cases. Validate the full frozen catalogue separately from the app's serving eligibility rules.
-4. Add the data and recommendation adapters, then exercise a rerunnable identity migration against copied test records. Verify Search can find supported movies outside onboarding and that seen movies remain excluded.
-5. Switch the active dependency wiring and test Swipe → saved opinion → Today → feedback → recomputation, including restart, daily picks and provider filtering. Measure bundle loading, memory and scoring on a target device.
-6. Evaluate the resulting app experience against popularity and the existing app model with a new, appropriate comparison. Do not retune on the frozen final holdout. Five self-selected positive answers, a TMDB-eligible catalogue and streaming filters differ from the experiment's five random historical ratings and full catalogue, so the 27.66% result is not an app uplift prediction.
-
-The verified export and Swift services are implemented. Search now explicitly promises title search, matching the available verified metadata; the previous director/actor prompt was removed. Full iOS build and device measurements remain separate from the portable model/service checks because this environment has Command Line Tools but no Xcode installation.
+Negative-feedback modelling is separate future work. The sample cosine graph's signed-weight variant reduced validation NDCG@5 from 0.463983 to 0.435832; 16 profiles produced negative but no positive candidate scores, leaving 80 top-five slots filled by zero-score catalogue-order ties. See the [signed experiment](records/cm-20261119-knn-signed.json) and [screening audit](campaigns/cinematch-systematic-20261119-screening-audit.json). This does not establish that dislikes are useless or that the result transfers to the full conditional graph. Any replacement needs validation-selected parameters and fresh confirmation evidence; the inspected final holdout must not become a tuning set.
