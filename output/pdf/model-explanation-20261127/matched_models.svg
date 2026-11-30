@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="504" height="202" preserveAspectRatio="xMinYMin meet" viewBox="0 0 504 202" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="504" height="202"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-202)" style="clip-path: url(#clip)">
+		<g transform="">
+			<text x="5" y="186" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,372) scale(1,-1)">(a) Recovery of recorded likes</text>
+			<text x="279" y="186" style="font-family: Helvetica-Bold; font-size: 10px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,372) scale(1,-1)">(b) Exposure and recorded dislikes</text>
+			<text x="5" y="172" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,344) scale(1,-1)">Five positive opinions; 2,000 held-out users</text>
+			<text x="279" y="172" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,344) scale(1,-1)">Same users and 3,788-film catalogue</text>
+			<g transform="">
+				<path d="M 92,38 L 92,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 133.666667,38 L 133.666667,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 175.333333,38 L 175.333333,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 217,38 L 217,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<g transform="">
+					<rect x="92.0" y="45.36206896551724" width="70.11740645105857" height="15.775862068965516" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(74%,76%,80%); fill-rule: evenodd;"/>
+					<rect x="92.0" y="75.86206896551724" width="79.35486343509274" height="15.775862068965523" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(71%,35%,12%); fill-rule: evenodd;"/>
+					<rect x="92.0" y="106.36206896551724" width="101.93904323571593" height="15.775862068965523" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(55%,59%,64%); fill-rule: evenodd;"/>
+					<rect x="92.0" y="136.86206896551724" width="121.69610620311607" height="15.775862068965523" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,40%,50%); fill-rule: evenodd;"/>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,166.117406,53.25)">
+							<text x="0.0" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">0.3366</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,175.354863,83.75)">
+							<text x="0.0" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">0.3809</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,197.939043,114.25)">
+							<text x="0.0" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">0.4893</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,217.696106,144.75)">
+							<text x="0.0" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">0.5841</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform=""/>
+					<g transform=""/>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,86,53.25)">
+							<text x="-42.24" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Mean rating</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,86,83.75)">
+							<text x="-56.896" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Similarity-based</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,86,114.25)">
+							<text x="-35.568" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Popularity</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,86,144.75)">
+							<text x="-40.016" y="-3.2" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-6) scale(1,-1)">Conditional</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 92,38 L 242,38 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+					</g>
+					<g transform="">
+						<path d="M 92,38 L 92,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 133.666667,38 L 133.666667,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 175.333333,38 L 175.333333,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 217,38 L 217,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,92,33)">
+							<text x="-1.9460000000000002" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,133.666667,33)">
+							<text x="-4.865" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">0.2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,175.333333,33)">
+							<text x="-4.865" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">0.4</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,217,33)">
+							<text x="-4.865" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">0.6</text>
+						</g>
+					</g>
+				</g>
+			</g>
+			<text x="112.708" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,20) scale(1,-1)">NDCG@5 (higher is better)</text>
+			<g transform="">
+				<g transform="">
+					<g transform="">
+						<path d="M 319,38 L 483,38 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+					</g>
+					<g transform="">
+						<path d="M 319,38 L 319,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 350.538462,38 L 350.538462,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 382.076923,38 L 382.076923,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 413.615385,38 L 413.615385,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 445.153846,38 L 445.153846,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 476.692308,38 L 476.692308,35 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,319,35)">
+							<text x="-1.9460000000000002" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,350.538462,35)">
+							<text x="-3.8920000000000003" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">50</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,382.076923,35)">
+							<text x="-5.838" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">100</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,413.615385,35)">
+							<text x="-5.838" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">150</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,445.153846,35)">
+							<text x="-5.838" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">200</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,476.692308,35)">
+							<text x="-5.838" y="-7.000000000000001" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-14) scale(1,-1)">250</text>
+						</g>
+					</g>
+				</g>
+				<g transform="">
+					<g transform="">
+						<path d="M 319,38 L 319,160 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+					</g>
+					<g transform="">
+						<path d="M 319,38 L 316,38 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 319,60.592593 L 316,60.592593 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 319,83.185185 L 316,83.185185 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 319,105.777778 L 316,105.777778 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 319,128.37037 L 316,128.37037 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+						<path d="M 319,150.962963 L 316,150.962963 Z" style="stroke: rgb(52%,56%,60%); stroke-linecap: butt; stroke-width: 0.5;"/>
+					</g>
+					<g transform="">
+						<g transform=" matrix(1,0,0,1,316,38)">
+							<text x="-3.8920000000000003" y="-2.8000000000000007" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-5) scale(1,-1)">0</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,316,60.592593)">
+							<text x="-9.73" y="-2.8000000000000007" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-5) scale(1,-1)">0.5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,316,83.185185)">
+							<text x="-3.8920000000000003" y="-2.8000000000000007" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-5) scale(1,-1)">1</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,316,105.777778)">
+							<text x="-9.73" y="-2.8000000000000007" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-5) scale(1,-1)">1.5</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,316,128.37037)">
+							<text x="-3.8920000000000003" y="-2.8000000000000007" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-5) scale(1,-1)">2</text>
+						</g>
+						<g transform=" matrix(1,0,0,1,316,150.962963)">
+							<text x="-9.73" y="-2.8000000000000007" style="font-family: Helvetica; font-size: 7px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,-5) scale(1,-1)">2.5</text>
+						</g>
+					</g>
+				</g>
+				<path d="M 350.538462,38 L 350.538462,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 382.076923,38 L 382.076923,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 413.615385,38 L 413.615385,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 445.153846,38 L 445.153846,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 476.692308,38 L 476.692308,160 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 319,60.592593 L 483,60.592593 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 319,83.185185 L 483,83.185185 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 319,105.777778 L 483,105.777778 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 319,128.37037 L 483,128.37037 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<path d="M 319,150.962963 L 483,150.962963 Z" style="stroke: rgb(88%,90%,91%); stroke-linecap: butt; stroke-width: 0.4;"/>
+				<g transform="">
+					<circle cx="323.4153846153846" cy="70.98518518518519" r="3.5" style="stroke: rgb(12%,16%,21%); stroke-linecap: butt; stroke-width: 0.3; fill: rgb(74%,76%,80%); fill-rule: evenodd;"/>
+					<circle cx="465.96923076923076" cy="78.21481481481482" r="3.5" style="stroke: rgb(12%,16%,21%); stroke-linecap: butt; stroke-width: 0.3; fill: rgb(71%,35%,12%); fill-rule: evenodd;"/>
+					<circle cx="324.04615384615386" cy="145.9925925925926" r="3.5" style="stroke: rgb(12%,16%,21%); stroke-linecap: butt; stroke-width: 0.3; fill: rgb(55%,59%,64%); fill-rule: evenodd;"/>
+					<circle cx="349.9076923076923" cy="132.43703703703704" r="3.5" style="stroke: rgb(12%,16%,21%); stroke-linecap: butt; stroke-width: 0.3; fill: rgb(14%,40%,50%); fill-rule: evenodd;"/>
+				</g>
+			</g>
+			<text x="330.4153846153846" y="58.98518518518519" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,117) scale(1,-1)">Mean rating</text>
+			<text x="405.62923076923073" y="66.21481481481482" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,132) scale(1,-1)">Similarity-based</text>
+			<text x="331.04615384615386" y="150.9925925925926" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,301) scale(1,-1)">Popularity</text>
+			<text x="356.9076923076923" y="129.43703703703704" style="font-family: Helvetica; font-size: 7.5px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,258) scale(1,-1)">Conditional</text>
+			<text x="351.88" y="10" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,20) scale(1,-1)">Distinct films recommended</text>
+			<g transform=" matrix(0,1,-1,0,284,99)">
+				<text x="-47.344" y="0" style="font-family: Helvetica; font-size: 8px;fill: rgb(12%,16%,21%); stroke:none;" transform="translate(0,0) scale(1,-1)">Known low-rating slots (%)</text>
+			</g>
+		</g>
+	</g>
+</svg>

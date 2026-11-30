@@ -1,0 +1,129 @@
+                  CineMatch: On-Device Movie Recommendations
+                        from a Handful of Quick Ratings
+         Peter Hannibal Hildorf                               Anton Devantier                          Mikkel [TODO: surname]
+                 DTU Compute                                     DTU Compute                                     DTU Compute
+               s[TODO: xxxxxx]                                 s[TODO: xxxxxx]                                 s[TODO: xxxxxx]
+Abstract
+        Laves med gruppen sammen
+
+1     Introduction
+Laves med gruppen
+
+2     Background                                                              Figure 1: User flow (top) and system architecture (bottom).
+Laves med gruppen Mtschwarz9@gmail.com                                        Every rating from Swipe, Search or a recommendation up-
+                                                                              dates the same profile, from which recommendations are
+3 The Prototype                                                               recomputed on the device.
+3.1 Overview
+                                                                              Table 1: Answer scale in the app and the rating passed to the
+CineMatch is an iOS application that helps users decide what to
+                                                                              model.
+watch tonight. Users rate films they have seen, and the app returns
+personalised recommendations together with where each film can
+be streamed in Denmark. The prototype consists of two parts: the                           Answer           Rating    Counts as seen
+recommendation model (Section 3.5) and the app, which collects                             Haven’t seen        –            No
+ratings, runs the model and presents the results. The model runs en-                       Horrible            1            Yes
+tirely on the phone; no recommendation server is involved. Figure 1                        Bad                 2            Yes
+shows the user flow and the system architecture.                                           Neutral             3            Yes
+                                                                                           Great               4            Yes
+3.2    Interaction design                                                                  Fantastic           5            Yes
+On first launch, users select the streaming services they subscribe
+to among seven Danish services, e.g. Netflix, Viaplay and TV 2
+Play. Users then build a taste profile in a swipe-based onboarding:           To ensure that the app reproduces the selected model exactly, the
+one film is shown at a time, and the user answers on a six-step               export contains a checksum and reference profiles computed in
+scale from Haven’t seen to Fantastic (Table 1). Showing a single film         Python; automated checks confirm that the Swift implementation
+at a time keeps each decision small, which addresses the choice               produces the same rankings for eight such profiles.
+overload that motivates the project. After ten answered films, of                The catalogue is based on the MovieLens dataset [? ] of 9,021
+which at least five are rated Great or Fantastic, the app offers the          films. Only films that could be mapped unambiguously to a TMDB
+first recommendations; users may keep swiping to sharpen their                identifier are shown in the app, and TMDB [? ] supplies posters and
+profile.                                                                      Danish streaming availability. Supabase [? ] handles authentication
+   The Recommendations screen leads with Tonight’s Pick, a single             and stores each user’s ratings and preferences under row-level secu-
+film with poster, metadata and streaming availability, followed by a          rity, so that users can only access their own data. It also logs which
+top-10 list. A toggle, Only my services, restricts the results to films       recommendations were shown and the feedback they received,
+on the user’s own services. The app further contains Swipe, Search            which forms the basis of the evaluation in Section ??. The app is
+and Profile tabs. Ratings given in Swipe, in Search, or through Seen          written in SwiftUI [? ] following the Model–View–ViewModel pat-
+it on a recommendation are stored in the same profile, and rec-               tern, with data sources and the model behind interfaces so they can
+ommendations are recomputed whenever the profile has changed.                 be replaced without changing the user interface.
+This closes a feedback loop in which every interaction informs the
+next recommendation.                                                          3.4    App–model interface
+                                                                              Table 1 shows how answers are passed to the model. Haven’t seen
+3.3    System architecture                                                    is stored but not used as a rating, so such films can still be recom-
+The model is trained in Python and exported to a JSON file that               mended. All other answers count as seen, and seen films are never
+is bundled with the app. A Swift implementation of the scoring                recommended. The model returns the 50 highest-ranked unseen
+step loads this file and computes recommendations on the device.              films. The app selects Tonight’s Pick and the top-10 list from these
+This removes the need for a server, gives immediate responses,                candidates; requesting more candidates than are displayed ensures
+and means that no user data is sent to a recommendation service.              that enough films remain when Only my services is enabled.
+                                                                          1
+                                                                                        Peter Hannibal Hildorf, Anton Devantier, and Mikkel [TODO: surname]
+
+
+3.5    Recommendation model                                                         Table 2: First local matrix-factorisation test results.
+Mikkel tager over her
+                                                                                 Method                                Test NDCG@5        Coverage@5
+                                                                                 Matrix factorisation + onboarding             0.1328           2.90%
+4     Testing and Results                                                        Rating-bias baseline                          0.0619          0.067%
+We evaluated CineMatch through both formative usability test-                    Rating-count popularity                      0.3721           0.078%
+ing and benchmarking of the models. User feedback informed the                   Movie prior only                              0.0055          0.055%
+onboarding design. Benchmarking measured how well models re-
+covered known historical likes. These results address different ques-
+                                                                              Table 3: Matched model comparison on five positive onboard-
+tions.
+                                                                              ing opinions.
+
+4.1    Onboarding and User Feedback                                              Method                      NDCG@5        HitRate@5      Precision@5
+Early UI exploration offered three ways to express preferences: star             Conditional neighbours        0.5841         91.95%           56.56%
+ratings, swiping to like or dislike, and searching for liked films.              Rating-count popularity        0.4893         87.75%           47.58%
+The screenshots show separate Rate, Star Picks, and Swipe path-                  Similarity-based model         0.3809         78.00%           34.68%
+ways; the swipe screen also offers dislike, “haven’t seen,” and like             Smoothed mean rating           0.3366         73.55%           29.01%
+responses. In the team’s design account, participants preferred swip-
+ing, while explicit ratings gave the model a richer preference signal.
+We therefore combined the quick swipe interaction with a 1–5                     A later matched comparison evaluated conditional item neigh-
+opinion scale. The available evidence supports this as an informed            bours against the similarity-based model on the same 3,788-movie
+design choice, not as a measured win in a controlled comparison of            catalogue and 21.4 million ratings. Both models were refitted using
+input methods.                                                                the same training data. Each of 2,000 held-out users supplied five
+   Eight participants tested the app in a formative usability study.          positive opinions; remaining recorded ratings were hidden targets,
+Three then took part in post-test interviews with rating-scale ques-          with ratings of at least four treated as likes.
+tions and open-ended prompts. The main lesson was that the inter-                NDCG@5 rewards relevant films more when they appear near
+action was engaging, but users needed clearer guidance about what             the top of a list. HitRate@5 is the share of users with at least one
+the controls meant. One participant found Neutral and “haven’t                hidden like in their top five, while Precision@5 is the average share
+seen” easy to overlook; another asked for clearer swipe-direction             of those five recommendations that were hidden likes.
+cues. Interviewees also emphasized the importance of being able to               Conditional neighbours led this benchmark by 0.0948 NDCG
+review and correct past choices, since an accidental swipe or rating          points over popularity and 0.2032 over the similarity-based model.
+could affect later recommendations. Search helped with identifying            Paired user-bootstrap intervals adjusted for the planned compar-
+films already seen, although its purpose was not immediately clear.           isons were [0.0855, 0.1041] and [0.1887, 0.2176], respectively. Both
+Together, the feedback points to two practical design priorities:             exceeded zero and the prespecified 0.01 screening margin. However,
+make each input option easier to understand and make preference               conditional recommendations were concentrated: only 49 distinct
+history easy to edit.                                                         films appeared across all 10,000 top-five slots, and the five most
+   Interviewees generally responded positively to the recommen-               common films accounted for 69% of exposure. The similarity-based
+dations and expressed willingness to use them when choosing a                 model exposed 233 distinct films and recommended fewer known
+film. They also suggested a preference-analysis screen and shared             low-rated titles (0.89% of slots versus 2.09%). These secondary trade-
+recommendations for couples or friends. These are future feature              offs do not measure enjoyment or within-list diversity.
+ideas, not tested outcomes. The usability study identifies promis-               A fifteen-opinion follow-up retained conditional neighbours as
+ing interaction patterns and specific improvements, but its small             the top method, but reused the same users. A separate rank-blend
+interview sample does not provide a representative estimate of                experiment on new held-out users found no gain from combining
+satisfaction. The study also did not track whether participants later         the similarity-based model with conditional neighbours (NDCG@5
+watched or enjoyed recommended films.                                         0.5173 versus 0.5189 for conditional alone).
+
+4.2    Offline Model Evaluation                                               4.3     Interpretation
+The first local run trained 16-factor matrix factorisation on 1,500,603       The user feedback supports the swipe-plus-rating design while
+ratings from 10,000 MovieLens users. Five ratings per user were               highlighting the need for clearer cues and editable opinions. Offline
+used for onboarding; validation and test each contained 500 users.            results show the model-development progression: initial matrix
+The selected checkpoint was epoch 6. NDCG@5 measures whether                  factorisation lost to popularity, whereas conditional neighbours
+held-out liked films appear near the top of five recommendations.             later performed best at recovering historical likes under a matched
+   Catalogue coverage is the share of eligible films that appeared            protocol. Neither the small interview sample nor the historical
+in users’ top-five lists. Onboarding improved matrix factorisation            offline benchmark establishes that users will watch or enjoy the
+over its own movie-prior control, but popularity ranked hidden                recommended films. A larger live study should test recommenda-
+likes better. The first personalised model therefore did not beat the         tion choice and subsequent enjoyment with actual, self-selected
+simple benchmark.                                                             onboarding inputs.
+                                                                          2
+CineMatch: On-Device Movie Recommendations
+from a Handful of Quick Ratings
+
+
+5   Discussion                                   References
+laves med gruppen
+
+
+
+
+                                             3
+

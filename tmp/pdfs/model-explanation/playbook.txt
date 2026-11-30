@@ -1,0 +1,565 @@
+The 02830 Playbook
+Jakob Eg Larsen, Andreas Bærentzen, Kristine Aavild Sørensen
+DTU Compute
+Latest update: 15 Oct 2026
+
+The goal of this document is to describe how we run the course Advanced Project in Digital
+Media Engineering. The aim of the course is to hone your skills relevant to project work within
+the area of Digital Media Engineering (Human-Centered AI). To be more specific, the course
+objective is
+
+       “to develop the student's abilities to carry out a large project in the area of digital media
+       engineering. This involves a literature study, planning, implementation, testing,
+       experiment and the writing of a report in the form of a scientific paper.”
+
+
+Rationale behind the course
+There is no lack of project courses at DTU, and this course is an amalgamation of two such
+courses, but what sets it apart is the broad scope of “digital media engineering” as opposed to a
+focus on any particular topic. In this project course, you can pretty much work on any project
+that would make a suitable M.Sc. thesis in the Human-Centered Artificial Intelligence (H-CAI)
+M.Sc. programme. However, the lack of specificity does not mean that the course is a wishy
+washy, untechnical course where we just talk about “stuff”. On the contrary, we expect you to
+have a very precise and technical goal in mind, and we expect that reaching this goal requires
+both using your existing competences from your studies as well as to expand your technical
+competencies in several areas.
+
+One way to see 02830 is that this is a course where you get to do project work that is very
+similar to what you will do in your M.Sc. thesis or later in your professional life. In these
+scenarios there are colleagues that you need to work with and stakeholders who have a vested
+interest in your project, so we try to also introduce such elements in the course.
+
+Another important aspect is that we want to help you learn how to plan. Planning is often
+misunderstood as an activity that takes part before a project begins in earnest and during the
+bulk of the project, you execute the plan. Now, that is great if you are a factory manager, but in a
+scientific project where the outcome is not known in advance, planning must be an activity that
+takes place all the time. You must revise the plan as you learn during the project.
+
+Finally, this course is about communication. In your professional life, it is likely that you will need
+to convince people about the merits of some undertaking. Unless you are so much of an
+authority that people consider your ideas beyond questioning, you may need to convince people
+to come on-board with your proposals. Consequently, the formulation of clear goals and strong
+                                                   1
+motivation for your project is a big part of the course. The motivation is really the set of
+arguments for why something is interesting, and your goals are what you hope to achieve.
+Without knowing these two things, you cannot really do a great project.
+
+At this point, someone might ask what about very exploratory projects. We concede that these
+can be important, but the aim of the course is not to help you work exploratorily but to help you
+steer in the direction of a clearly stated goal. Of course, this also means that testing is a rather
+important aspect of this course.
+
+In the following pages, we will discuss in a bit more detail the sorts of projects that we
+encourage you to undertake as a student in the course and then we will break down the
+elements of the course.
+
+
+Project Types
+The course allows a variety of project types, including:
+
+   -​   User experience project. A project where software is developed with an emphasis on the
+        user interface, often in the form of an app. For this type of projects, low-fi prototypes,
+        usability experiments, usability testing, and coding are very important activities. If you get
+        to work with a deployed system with a high number of users A/B testing can be of
+        relevance.
+   -​   Machine learning project. In this type of project, some sort of ML agent is typically
+        developed. Compared to UX projects, the usability testing can often be simpler, but more
+        emphasis should be put on testing the ML backend.
+   -​   Software development project. This type of project is characterized by having a slightly
+        bigger theoretical challenge. The user experience testing is often deemphasized, and a
+        lot of the testing should focus on validating that the developed prototype works
+        according to the goals by using test data. However, user testing can also be relevant.
+   -​   Mechatronic project. In this type of project, a physical device is also prototyped. To give
+        a concrete example, a device for measuring some biomarker could be developed. In this
+        type of project, we expect a lot of testing using the prototyped device.
+
+Some projects may be hard to pigeonhole and instead contain elements of two or more
+categories. Moreover, some sort of physical device might be involved in all types of projects.
+Almost all projects pertain to some process or activity in the real world, and projects are
+expected to be human centered.
+
+
+Choosing a Project
+It is not obvious how you choose a good project, but there is a clue to be found in the title that
+DTU bestows on you upon graduation: Master of Science in Engineering. Now, what does that
+                                                  2
+mean? In very practical terms it means that you are an engineer and have been trained in the
+scientific foundations of engineering. According to Oxford English Dictionary, an engineer is
+
+       “a person who uses specialized knowledge or skills to design, build, and maintain
+       complicated equipment, systems, processes, etc.”
+
+Admittedly, a 13-week course makes it hard to find time to actually build complicated equipment
+let alone maintain such equipment. That is why this is a prototyping course. Your project should
+be about designing and prototyping “complicated equipment, systems, processes, etc.”
+Moreover, you need to understand the scientific reasoning behind the methods that you employ.
+
+Note that novelty is not a criterion. You are allowed to do something that has been done before.
+However, if you are following entirely in the footsteps of other people, there is no design. In
+other words: there must be an element in your project where you need to design something
+before you prototype it.
+
+It is also important that you should do a project that only an engineer (or similar professional)
+can carry out. The only part is crucial here. Engineers can do many things. For instance, a lot of
+engineers work as managers. Being generally good at numbers and statistics, engineers could
+probably also work on problems that economists or other social science professionals would
+normally take upon themselves. The problem is compounded by the fact that we are seeing the
+role of engineers becoming increasingly diffuse as we are able to engineer more and more
+things that increasingly do not have any physical manifestation - software being an obvious
+example. Furthermore, some of you have been trained to solve problems that can be solved by
+engineers but also by professionals with other training. User experience is a good example. A
+graphic designer could easily be charged with creating a user interface for a web site or an app
+and would probably focus on the visual aspects. However, an engineer could be charged with
+the same task and expected to solve it differently, focusing more on functionality, integration of
+technologies, and testing. In fact UX is an important topic in the H-CAI programme. In the same
+vein, doing, say, an analysis of data about human behaviour under certain conditions is clearly
+social science if the tools have been provided, but coming up with models and tools for a
+complex statistical analysis fits well in the H-CAI education.
+
+This might seem scary at first, but really there is only one question: what is the equipment,
+process, or system you are going to prototype in this course? If you can point to that then your
+project idea is likely sound. Of course, it is also important that the idea is at a reasonable level.
+It is not likely we will appreciate a pocket calculator app, but on the other hand a too ambitious
+project is likely to flounder, so really we do appreciate it if you come with an idea that is feasible
+as well as being about engineering.
+
+
+
+
+                                                   3
+What is a Prototype
+The projects carried out in this course are very diverse. In some cases, there is a user
+experience problem which is front and center, and in other cases, the experience of the human
+user is less of a concern, even though we want you to be able to identify potential users. To give
+a certain uniformity to the course, we ask that you define your goals in terms of the capabilities
+for a particular prototype. Now, the word prototype can mean different things in different
+domains. In our context, it means that you develop a piece of software and/or a physical device
+that has a clearly defined purpose for which its efficacy can be tested. It is also important that
+your prototype can be used by other people (users) than its creators.
+
+Often the prototypes in this course are computer programs. For projects with a strong emphasis
+on data analysis, it is tempting to do the analysis in some scriptable setting such as a Jupyter
+notebook and then pronounce that the notebook is the “prototype”. This is not acceptable since
+a prototype in our setting should be something that has an intended user. A notebook is mostly
+a tool for the developer and not usually something you give to a user. Put differently, you should
+extricate the prototype from its development tools.
+
+It is also important that the prototype has some level of functionality. In the case of user
+experience design, the first prototypes are often paper low-fi mock ups. That is fine - also in this
+course - but the last prototypes should be in software. This comes back to testability. If a
+prototype is a pure design, then how would you test whether it works for the intended purpose?
+
+This does not necessarily mean that all aspects of the system should work. In many cases, it is
+only feasible (within the scope of the course) to develop a small part of a larger system. That is
+perfectly fine. For instance, if your system has a front end, which is your main focus, you might
+make a working front end and then create a simple mock up for the back end.
+
+Finally, it is important to stress that your prototypes could involve physical devices. Students
+frequently create prototypes which contain some sensing device for data collection. In principle,
+the prototype could even be only a physical device, but this is rare since our projects are in the
+digital space. Hence, this would require that your prototype has some level of computational
+power embedded.
+
+
+Steering a Project
+The basic mechanisms for steering a project are the following.
+   ●​ Motivation - the reasons why the project is a meaningful undertaking
+   ●​ Goals - what you hope to achieve
+   ●​ Planning - the steps on the way to the goal
+
+
+
+                                                 4
+Over the next few subsections, we will try to describe these three mechanisms. Both motivation
+and goals may change throughout the project, but hopefully they will settle down quickly
+whereas the plan is always in flux.
+
+
+Motivation
+This is not about your personal motivation. It is about whether anyone, anywhere, at any point
+in time will ever care about your project. If the answer to this question is “no” then you might
+want to reconsider whether the problem is worthy of your attention. However, people care about
+a broad range of things. If you plan to look into the technical feasibility of a device that might
+provide clean water to millions of people, the motivation is rather obvious. If your work is about
+developing a technique for analyzing online interactions that will allow websites to put up only
+commercials that they want, billions of people might care.
+
+And then at the other end of the spectrum, maybe your work is about developing an algorithm
+that is extremely clever, but does something nobody wants. A good example of this is the case
+of developing a system for automatically detecting “portals” i.e. doorways in computer game
+levels. Often it is of value to know where the portals are, but once a game designer has spent
+hundreds of hours designing a level, the added effort to mark the portals is tiny, and the
+motivation for such a project is very small - even if it might be intellectually challenging1.
+
+Thus, it is really important to make sure that your project has a good motivation. The motivation
+is the story you tell in the beginning of the introduction of your report to explain why indeed
+people should care about your project.
+
+
+Goals
+It is important to disentangle the motivation from the goals. Let us say that your project is about
+developing technology for something like a device that can be used in a medical diagnosis or
+possibly treatment.
+
+As a student in this course, you would never be able to arrive at a product - even a sellable app.
+Your work might involve hardware and certainly coding, but you are developing a prototype,
+and your goals should reflect that.
+
+In most realistic scenarios, a project will not even allow you to fully test whether the device or
+app is really feasible. You will however be able to test whether aspects of the idea make sense.
+Thus, you need to cut the big motivating idea into smaller pieces and select a piece (large or
+
+
+
+1
+ This is an anecdote that I heard from a former colleague. The opinion that it is pointless to automate
+portal finding he attributed to Steve Rotenberg who is a known game developer and university professor
+at UCSD.
+                                                    5
+small) that is feasible. Your goal - then - is to work on that piece. In your report, we would also
+like you to very clearly state your goal. It is also prudent to specify what lies outside of your goal.
+
+You would expect the goal to be constant throughout the project. However, this is rarely the
+case. Very often people overestimate how big a piece they can handle - or simply do not know
+and start working from one end. This means that you are now officially adrift in the project
+ocean. In the beginning, this feels fine because you sense you are going in the right direction.
+However, as time passes it becomes a problem as you realize that either a) your original goal is
+not feasible or worse b) you are starting to lose the sense of what you need to do because the
+goal was too vague.
+
+
+Planning
+It is generally very hard to steer a project where you are doing something that you have not tried
+before. Most people think that planning is important for success but have a hard time making
+plans because the project is about something they have not tried before, and it is almost
+impossible to decide how much time to spend on activities that you haven’t tried. The result of a
+carefully made plan could be a GANTT diagram that is never followed in any meaningful way
+and was largely a waste of time.
+
+We opine that planning should be a very dynamic process. To successfully complete any
+endeavour that takes more than a few minutes, it is necessary to break it down into smaller
+pieces. In the case of your projects, you should probably break it down into tasks that can be
+handled in a day or two. However, you cannot say in advance what all those tasks are. The list
+is also likely to be far more detailed for the initial tasks than the ones that come later.
+
+Thus, your planning document is going to change all the time. As you complete a task, it may be
+obvious that another task is no longer needed. It might also be obvious that you need to do a
+particular task right now. Thus, planning is something that is going on all the time. It is
+impossible to make an initial plan and then stick to it. Unless you happen to be a chicken farmer,
+and your project is about chicken farming - but that is outside the scope of the course and this
+document.
+
+In order to support this very dynamic process of planning and executing the process an online
+tool like Trello (www.trello.com) can be very useful. The tool is available on all conceivable
+platforms (web, desktop, mobile) and is very easy and fast to use. The tool allows you to create
+an arbitrary number of lists and each list can have a number of cards that each represent an
+activity. Cards can be easily reordered on the lists and moved between the different lists. We
+suggest that you keep it simple and create three lists to organize the project activities: 1) To Do,
+2) Doing, and 3) Done. Below is a screenshot from Trello illustrating how you can set it up.
+
+
+
+
+                                                   6
+The To Do list has all the activities you are planning to do. Perhaps start at a high level and then
+gradually break down the task into multiple tasks that you add to the list. When you start
+working on a task you move it to the Doing list and once completed you move it to Done. That
+way you can easily keep track of the project progress. There are certainly other ways you can
+organize this, which typically depend on the development method applied. Trello boards can be
+shared in the team and individual tasks can be assigned to different team members. There are a
+number of other features such as labels, due date, and attachments, but we suggest that you
+keep it as simple as possible. The main idea is to keep a plan with all the activities and have an
+easy way to get an overview of current and upcoming activities and an easy way to update the
+plan in this very dynamic process.
+
+
+Prioritizing tasks
+In many cases, there is an element of choice. When you sit down to work, you could do different
+things, so how should you order tasks that are independent?
+
+Arguably, the hard tasks are important to close first - but only if they are essential to the project.
+Hard tasks that are not essential are likely to never be completed, and it is foolish to attack them
+first. Hard tasks that are essential clearly need to be handled straight away. Thus it is paramount
+that you identify what is the most essential and hard problem and work on that problem first. If
+we call you at any point during the course we want you to be able to tell us what the most
+essential and hard problem is and tell us that is the one you are working on right now.
+
+When it comes to easier tasks it can be tempting to do them right away because they are easy
+and can induce a sense of progress, but these should be postponed until you have dealt with
+the essential and hard tasks and you can see the project is coming together. However,
+
+
+                                                  7
+non-essential easy tasks should be dealt with before the non-essential hard tasks since an easy
+task is more likely to pay off.
+​
+To sum that up: you have a bunch of tasks and you can order them according to how hard they
+are (risk) and according to how essential they are (gain). Tasks that have very high gain need to
+be handled early even if they are risky. Tasks with lower gain should be dealt with in order from
+least to most risky.
+
+Now, it would be tempting to make a formula and use that to try to automate the task selection.
+However, that would only be meaningful if you were able to gauge the risk and gain of each task
+in a precise and quantitative way. Probably this estimation is really rather hard and a lot is left to
+your human judgement in any case. For this reason, formalizing the process seems to be
+useless, but thinking carefully about prioritization is not.
+
+
+Being agile
+In principle, it is possible to create a prototype as a completely linear process where you spend
+the entire semester developing a single prototype and then test it in the end. Unfortunately, this
+can lead to a very unfortunate result. Let us say that you want to prototype a piece of software
+that collects data about its user, visualizes said data and provides a simple user interface for
+adjusting the visualization. Probably, the UI, the data collection, and the visualization can be
+prototyped independently. It is generally much better to prototype each of these three
+components separately and then making a fourth prototype that combines the components. In
+fact, you can sometimes go further and also make several prototypes in an iterative fashion. In
+this case, the testing of a given iteration of the prototype informs the development of the next
+iteration.
+
+Iterative prototyping is extremely important in the case of user interfaces. Often, the user
+experience can be dramatically improved by going through iterations of refinement, and the
+early prototypes can simply be mockups (or wireframes) without any underlying functionality. By
+testing even simple prototypes you can learn a lot about the users and your prototype.
+Something that may seem obvious to you might not be obvious to the intended user at all. You
+want to learn this as soon as possible and the way to find out is taking this agile approach
+testing prototypes.
+
+While your grade does not in any way depend on how many prototypes or iterations of
+prototypes that you develop, we have observed that students who create prototypes fast and
+iterate a lot nearly always do very well in the course.
+
+
+Testing
+Testing is crucial because it is through tests that you document the degree to which your goals
+have been reached. It can actually be very useful to start by thinking in terms of testing once
+                                                  8
+you have established the goal of the project. The result of the test should be able to determine if
+you have reached your goal or not, or at least the level of goal fulfillment. So even before you
+start the design or implementation activities in the project you should think about testing. If you
+already at this point find it too difficult to describe tests that can determine if you have fulfilled
+the goal, then you might have to rethink how you have phrased the goal. In that case you must
+rephrase the goal and redesign the test so that it will enable you to establish if you have
+reached the goal or not.
+
+There is no direct relationship between how well you reached your goals and whether you get a
+high grade, but failure to document your results make it very difficult to understand whether your
+work was worthwhile. If the goals were not reached and this is clear from the testing and also
+you analyze why your results are negative, the report can still be excellent and fulfill all learning
+objectives. But only if you carefully document what you did.
+
+However, if you did something that works really well (you think) but it is impossible to tell from
+your testing, this is likely to put your examiner in a foul mood. Essentially, it means that you are
+asking the examiner (or reader generally) to believe that you got great results without any
+tangible proof.
+
+In a sense, testing serves the same purpose as evidence in a court of law. You would not expect
+the jury to believe an accusation if there is simply no evidence. In the same way, you cannot
+expect an examiner to believe that your results are good if you do not demonstrate them
+through testing.
+
+But what sorts of tests should you do? From a practical point of view, there are many ways to
+test, but the tests should allow you to conclude whether the goals you have set were actually
+met. Probably your goal is related to the use of a particular method to solve a particular problem
+and probably it is quantifiable how well that goal was reached – how well it solves the problem.
+Thus, your tests should aim at quantifying how well the method works.
+​
+Going further, it is great if you vary the input data and test also subtle variations of the method
+or isolate sub-components and test them individually. In other words, the more you can use
+testing to drive a deeper understanding of what you have done, the better.
+
+Although we are at a technical university with an emphasis on the technical sciences, we at the
+Technical University of Denmark always consider that technology in the context of “technology
+for humans” – the humans that are going to benefit from the technology. It is about technology
+creating value for society and for individual humans. It is not about technology for the sake of
+technology itself. Thus in terms of testing it is worth considering the human that is the “user” of
+the technology. Can you directly test the value that is being created for that human user? Can
+you test to what level the human user can actually use and benefit from the solution?
+
+
+
+                                                  9
+Being Scientific
+The “Sc” in M.Sc. is also relevant when it comes to testing. One way of thinking about testing is
+that this is where you work as any other scientist, except that you produce the data that you
+study yourself by experimenting with the thing that was created through engineering. First you
+work as an engineer, designing and prototyping a “construct” and later you subject that
+construct to a scientific investigation. Both the engineering and the scientific investigation are
+part of the course.
+
+
+Elements of the course
+Course 02830 is a bit unusual in that we do not teach you a specific curriculum. Instead, we ask
+that you work on projects. Thereby you will train previously acquired technical skills, and,
+importantly, you also train work methods. While your projects are going to be very different, we
+believe that you will all benefit from the following activities which form the recurring elements of
+the course.
+From our experience teaching the course previous years we expect quite some diversity in
+project topics since H-CAI is a broad programme. Sometimes, it can be a challenge to have
+peer-to-peer discussions between groups working on very different topics and problems. Of
+course you can do peer-to-peer activities with groups that work in a similar area, but we also
+encourage you to talk to groups doing very different projects and give them feedback. It can be
+a both useful and rewarding communication challenge to present to someone who does not
+know all the specifics of the project area you are working on.
+
+
+Teacher Consultation
+Throughout the 13 week period, the two teachers will act as project supervisors and be
+available every Wednesday for consultation according to the plan below. Often (but not always)
+both of us. Our role is often to provide technical guidance, but even more importantly, we try to
+understand the current state of your project and help you plan.
+
+
+Presentations
+There will some presentations throughout the course given by the teachers and also guests.
+The invited presenters in the course will typically talk about topics including project
+management, writing articles (or executive summaries) and giving presentations. In addition we
+usually invite a couple of presenters from industry to give examples of projects and work
+methods from industry.
+
+
+
+
+                                                 10
+While you might not see the immediate benefit from these presentations for the project you are
+doing in the course, remember that these presentations are also meant to help prepare you for
+carrying out your master’s thesis project, as well as for your work in the future.
+
+
+Student presentations
+All students are asked to give presentations at certain points during the course. These
+presentations have very specific themes. Initially, the topics of the presentation are related to
+planning, and later they focus more on results. The lightning and final presentations are plenary
+whereas the others (premortem and project defence) are only given to the teachers and count
+towards the final grade.
+
+
+Peer-to-peer discussions
+Discussions with other students is a very important part of the course. In many cases, we are
+not our own best critics. You may believe you have a good idea for a project, but if it is
+impossible to convince your peers that the motivation is compelling or the goals feasible, it
+might be good to rethink these two core elements.
+
+We use peer discussions early on in the course to help you shape your project ideas and make
+the goals precise. Later on, your fellow students will also help you do a pre-mortem of your
+project. A pre-mortem is a technique for risk assessment where you try to think through what
+might go wrong.
+
+
+Test stuff on your peers
+All engineering projects require some sort of testing, and all projects in Digital Media
+Engineering should be beneficial to people and, consequently, human testers are nearly always
+needed for projects in this course. Unfortunately, finding a group of test subjects can be a
+challenge. For this reason, we ask that students help each other out with testing and set aside
+time during several of the sessions for this purpose.
+
+
+The report and passing the course
+At the end of the semester – at the last lecture – is the deadline for handing in the report
+documenting the work you have done in the project. Your hand-in must contain:
+
+   ●​ Project report in PDF format
+   ●​ Appendixes
+   ●​ Code (Zip file of code project)
+
+
+
+                                                 11
+Please adhere to the following instructions:
+
+   ●​ Formalities: Include an appendix providing an overview of who wrote which parts
+      (sections) of both the scientific paper and the code. You should aim for an equal
+      distribution of contributions.
+   ●​ Formatting: we require the use of the standard two column ACM SIG Proceedings
+      Template. You can find templates here (use the 2 column format): ACM Proceedings
+      Template. There is a sample PDF with the template here. An Overleaf version is also
+      available.
+   ●​ Content: we will also provide a template for the contents. Specifically, this template will
+      contain a list of sections that must be in your report. This constraint is imposed because
+      we want the reports to be similar in content and scope, and also because ensure that
+      they cover both the process and the product of your work.
+   ●​ Page limits: Individuals may write max. 2 pages, 2 person groups 3 pages, 3 person
+      groups 4 pages and 4 person groups 5 pages (excluding references). In addition you
+      should include appendices, but it should be possible to read the paper without the
+      appendixes.
+
+This is an exercise in writing a short and concise “story” about the work that you have carried
+out. It can be challenging to put all the work that has been carried out into only a limited number
+of pages in a paper. However, this is an extremely good exercise as this is something you will
+be required to do throughout your career. Whether that will be putting things into scientific
+writing or summarizing key project findings for a decision maker in a large organization. Also in
+terms of preparing you for writing a master’s thesis it’s important to be able to phrase your
+findings in a short and concise way.
+
+The project and report will be assessed based on the learning objectives for the course. So
+make sure that you carefully study the course learning objectives.
+
+
+Learning objectives
+A student who has met the objectives of the course will be able to:
+    ●​ Analyze a technical problem and extract a concrete goal.
+    ●​ Collect information about a problem domain.
+    ●​ Describe the most recent methods in a concrete area of digital media technologies.
+    ●​ Select suitable methods for a given problem.
+    ●​ Describe scenarios to derive requirements for a solution.
+    ●​ Construct a design based on requirements.
+    ●​ Plan a project, carrying out risk analysis and time management.
+    ●​ Deal with a larger amount of content and/or source code.
+    ●​ Carry out a larger practical task in digital media.
+    ●​ Test whether a given goal has been reached.
+    ●​ Prepare a report in the form of a scientific paper.
+                                                12
+Course plan
+This is the overall plan for the course. The first week we start out with an introduction and have
+presentations from external stakeholders. During the course there will be a handful of lectures. Final
+project reports are due at noon Wednesday in the week after the last lecture. The teachers will act as
+project supervisors and be available each week for consultations with all or the presenting groups.
+
+
+    #         Date          Consult      Activities (lectures, group presentations,
+                                         peer-to-peer discussions)
+
+    1         02/09            All       Introduction to the course (Jakob)
+                                         Presentations from external stakeholders
+                                         Peer-to-peer discussion of project ideas and motivation
+
+    2         9/09             All       How to shoot a tracer bullet (Kristine)
+                                         Peer-to-peer discussion of project ideas and motivation
+
+    3         16/09            All       Lightning presentations (all groups): Project idea and
+                                         motivation
+                                         A brief introduction to pre-mortems (Kristine)
+                                         Peer-to-peer discussion of pre-mortem
+
+    4         23/09        Presenting    Group presentations: Premortem and risk assessment
+                             groups
+
+    5         30/09            All       Group work on projects
+
+    6         07/10            All       Presentation on test methods (Jakob)
+                                         Peer-to-peer discussions of testing in relation to project goals
+
+    7         21/10            All       Developing at Dalux / Bent Dalgaard, CTO
+                                         Peer-to-peer testing and project work
+
+    8         28/10            All       Presentation on Scientific Writing (Kristine and Jakob)
+                                         Peer-to-peer testing and project work
+
+    9         04/11            All       Peer-to-peer testing and project work
+
+   10         11/11            All       Peer-to-peer testing and project work
+
+   11         18/11            All       Peer-to-peer testing and project work
+
+   12         25/11            All       Final group presentations (all groups)
+                                         Peer-to-peer testing and project work
+
+   13         02/12            All       Project hand-in
+                                         Course evaluation
+
+              18/12            All       Project defence
+
+
+
+                                                    13
+

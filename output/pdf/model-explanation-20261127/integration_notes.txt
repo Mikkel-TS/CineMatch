@@ -1,0 +1,62 @@
+CineMatch paper insert - 27 November 2026
+
+Scope
+Fill the Section 3.5 placeholder in the supplied CineMatch_Paper.pdf.
+The original PDF was not modified. Numerical results remain in Section 4.2.
+The playbook permits four main-paper pages for a three-person group, excluding references.
+
+Files
+- section_3_5.tex: compact recommendation-model explanation, with exact scoring equations.
+- model_references.bib: verified academic references. Merge into the existing bibliography.
+- figures.tex: recommended main-paper figure and optional appendix figure.
+- results_citations.tex: minimal citation-bearing replacements for existing results prose.
+- matched_models.pdf / .svg / .png: primary five-opinion comparison and exposure tradeoff.
+- blend_validation_confirmation.pdf / .svg / .png: optional blend-validation and fresh-test graph.
+- figure_data.json: plotted values and SHA-256 hashes of their source result files.
+
+Use
+Paste the subsection into the existing ACM source, retaining automatic section numbering.
+The equations need amsmath and figures need graphicx, normally present in the ACM template.
+Do not add a second bibliography command if the existing document already has one.
+Numeric citation labels will be assigned by the existing ACM bibliography style.
+The PDF graphs are vector files sized for a full-width, two-column figure.
+Use the main figure instead of Table 3 to avoid repeating the same ranking results.
+The optional blend graph belongs in an appendix if the four-page limit is tight.
+
+Literature scope
+Sarwar et al. (2001) supports item-based collaborative filtering as a family.
+The exact conditional/shrinkage formula is our implementation, not attributed to that paper.
+Harper and Konstan (2015) is the citation requested by the official MovieLens32M README.
+Jarvelin and Kekalainen (2002) supports the normalized discounted-gain metric family.
+Cormack et al. (2009) supports reciprocal-rank fusion; our experiment used a weighted,
+average-tie-rank variant. Its positive retrieval results do not guarantee a CineMatch gain.
+Schnabel et al. (2016) supports the warning about exposure and self-selection bias;
+CineMatch did not implement their debiasing method.
+
+Verified source links
+https://files.grouplens.org/papers/www10_sarwar.pdf
+https://www.ra.ethz.ch/CDstore/www10/papers/519/
+https://experts.umn.edu/en/publications/the-movielens-datasets-history-and-context/
+https://files.grouplens.org/datasets/movielens/ml-32m-README.html
+https://researchportal.tuni.fi/en/publications/cumulated-gain-based-evaluation-of-ir-techniques/
+https://cormack.uwaterloo.ca/cormack/cormacksigir09-rrf.pdf
+https://proceedings.mlr.press/v48/schnabel16.html
+
+Small corrections to existing prose
+1. Section 3.3: replace 'MovieLens dataset ... of 9,021 films' with
+   'a 9,021-film subset of MovieLens32M'. The verified app catalogue contains
+   8,937 eligible films; the matched model comparisons contain 3,788 common films.
+   These numbers describe different scopes and must not be interchanged.
+2. Section 3.3: event logging is not the evidence source for the reported historical
+   MovieLens benchmark. Unless app event logs were actually analysed, replace the
+   statement that they form the evaluation basis with 'supporting future live evaluation'.
+3. The app offers recommendations after ten answers including five positive opinions.
+   Fifteen positive opinions is an experiment condition, not an implemented onboarding change.
+4. A no-signal fallback uses rating counts, not average ratings. The former is the
+   popularity baseline; the latter is a separate reference model.
+
+Verification
+Scoring equations checked against experiments/campaign_neighbors.py and the integration contract.
+Primary figure uses the frozen positive5 comparison only; the early MF test is not mixed into it.
+Blend figure separates its 1,000-user validation search from its 2,000-user confirmation.
+No models were trained or re-evaluated to produce these graphs. No app files were changed.

@@ -1,0 +1,54 @@
+% Standalone preview wrapper. When adding this to the main report, copy
+% from \section{Contribution Statement} through \end{table} into the existing
+% appendix; omit this preamble, \begin{document}, \appendix and \end{document}.
+% For the two-column ACM report, change table to table* (begin and end).
+\documentclass[10pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\setlength{\parindent}{0pt}
+\begin{document}
+\appendix
+
+\section{Contribution Statement}
+\label{app:contributions}
+
+Table~\ref{tab:contributions} presents the contributions of Mikkel Toft
+Schwarz (s215833), Anton Devantier (s205280), and Peter Hannibal Hildorf
+(s224274) to the report and code. Percentages describe each listed section
+or component rather than total project effort. Equal contributions are
+shown as 33\% each, with the one-percentage-point difference due to rounding.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Individual contributions to report writing and code development.}
+  \label{tab:contributions}
+  \small
+  \renewcommand{\arraystretch}{1.2}
+  \begin{tabular}{@{}p{0.55\linewidth}*{3}{>{\centering\arraybackslash}p{0.12\linewidth}}@{}}
+    \toprule
+    Section or component & Mikkel & Anton & Peter \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Report writing}} \\
+    Section 1: Abstract & 33\% & 33\% & 33\% \\
+    Section 2: Introduction & 33\% & 33\% & 33\% \\
+    Section 3: Background & 33\% & 33\% & 33\% \\
+    Section 4.1: Overview & 40\% & 20\% & 40\% \\
+    Section 4.2: Interaction design & 40\% & 20\% & 40\% \\
+    Section 4.3: System architecture & 40\% & 20\% & 40\% \\
+    Section 4.4: App--model interface & 40\% & 20\% & 40\% \\
+    Section 4.5: Recommendation model & 40\% & 20\% & 40\% \\
+    Section 5.1: Onboarding and user feedback & 15\% & 70\% & 15\% \\
+    Section 5.2: Benchmarking of models & 15\% & 70\% & 15\% \\
+    Section 5.3: Interpretation & 15\% & 70\% & 15\% \\
+    Section 6: Discussion & 33\% & 33\% & 33\% \\
+    References and appendices & 33\% & 33\% & 33\% \\
+    \midrule
+    \multicolumn{4}{@{}l}{\textbf{Model and code development}} \\
+    Recommendation model development & 40\% & 40\% & 20\% \\
+    Frontend development & 15\% & 15\% & 70\% \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\end{document}

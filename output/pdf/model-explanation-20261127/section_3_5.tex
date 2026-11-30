@@ -1,0 +1,34 @@
+% Replace the existing Section 3.5 placeholder with this subsection.
+% Requires amsmath, normally available in the ACM template.
+\subsection{Recommendation model}
+\label{sec:recommendation-model}
+
+CineMatch uses item-based collaborative filtering~\cite{sarwar2001item},
+learning which films users tend to like together from MovieLens
+32M~\cite{harper2015movielens}. Our implementation treats historical ratings
+of at least four stars as positive. Let $n_i$ count training users who liked
+film $i$, and $n_{ij}$ those who liked both $i$ and $j$. For distinct co-liked films,
+we define the directed weight
+\begin{equation}
+  w_{ij}=\frac{n_{ij}}{n_i}\frac{n_{ij}}{n_{ij}+10}.
+\end{equation}
+The first factor estimates how often users who liked $i$ also liked $j$;
+the second discounts relationships supported by few users. We retain the
+100 strongest outgoing neighbours per film, setting other weights to zero.
+
+For user $u$, an unseen candidate $j$ receives
+\begin{equation}
+  s_u(j)=\sum_{i\in H_u}\max(r_{ui}-3,0)\,w_{ij},
+\end{equation}
+where $H_u$ contains the user's rated films. \emph{Great} and
+\emph{Fantastic} contribute weights one and two. Lower ratings exclude
+watched films but do not penalise related candidates; \emph{Haven't seen}
+contributes no preference and leaves the film eligible. If the full score
+vector is zero before watched-film filtering, the model falls back to
+training rating counts.
+
+These scores determine ranking, not predicted stars or probabilities.
+New user ratings update recommendations without retraining; new films need
+supported model entries. The matched evaluation in Section~4.2 motivated
+this choice over popularity and the alternative similarity-based model;
+combining their outputs did not improve ranking quality.

@@ -1,0 +1,90 @@
+% CineMatch reference repairs for the PDF supplied on 27 November 2026.
+% Copy each snippet into the matching location in your report.
+% This is a collection of replacements, NOT a file to \input in full.
+% The report's main .tex was not supplied, so existing label names are unknown.
+
+% 1. SECTION 5.2, PAGE 3: replace the opening paragraph.
+The first local run trained a 16-factor matrix-factorisation recommender,
+a latent-factor approach to collaborative filtering~\cite{koren2009matrix},
+on 1,500,603 ratings from 10,000 MovieLens users~\cite{harper2015movielens}.
+Five ratings per user were used for onboarding; validation and test each
+contained 500 users. The selected checkpoint was epoch 6. NDCG@5 measures
+whether held-out liked films appear near the top of five
+recommendations~\cite{jarvelin2002cumulated}.
+
+% 2. SECTION 5.2, PAGE 3: replace the sentence starting "A later matched...".
+A later matched comparison evaluated conditional item neighbours, related
+to item-based collaborative filtering~\cite{sarwar2001itembased}, against
+the similarity-based model on the same 3,788-movie catalogue and 21.4
+million ratings.
+
+% 3. SECTION 5.2, PAGE 3: replace the last two sentences before "Figure 3.".
+% This fixes the fourth missing citation and the broken figure reference.
+Ranking measures are more directly aligned with top-$N$ recommendation
+tasks~\cite{cremonesi2010performance}; NDCG@5 rewards relevant items near
+the top of the list~\cite{jarvelin2002cumulated}. Results for the same
+held-out users are summarized in Figure~\ref{fig:model-comparison}.
+
+% In the EXISTING model-comparison figure (currently Figure 3), place this
+% label immediately AFTER its \caption{...}. Remove the separate stray
+% "Figure 3." line at the bottom of page 3 if it is accidental source text.
+\label{fig:model-comparison}
+
+% 4. SECTION 5.1: place this label immediately after the EXISTING
+% \subsection{Onboarding and User Feedback} heading.
+\label{sec:onboarding-feedback}
+
+% SECTION 6, PAGE 4: replace the sentence containing "As noted in Section ??".
+As noted in Section~\ref{sec:onboarding-feedback}, the choice of swiping
+rests on design feedback rather than a controlled comparison, which a
+future study should provide.
+
+% 5. FIGURE 2: place this label immediately after its EXISTING \caption{...}.
+\label{fig:onboarding-approaches}
+
+% FIGURE 4, PAGE 7: replace its caption with this version.
+\caption{The final CineMatch app after the last test iteration. Compared
+with the early exploration in Figure~\ref{fig:onboarding-approaches},
+onboarding combines swiping with the five-point scale and a tutorial,
+and recommendations are led by a single Tonight's Pick.}
+
+% If these destinations already have valid labels, use those labels in the
+% replacement sentences instead of adding the proposed labels. Define each
+% label once. Do not replace figure/table numbers with hard-coded numbers.
+
+% 6. SECTION 4.3, PAGE 2: proposed correction to the sentence ending
+% "which forms the basis of the evaluation in Section ??".
+% The supplied report describes a questionnaire and offline benchmarking;
+% it does not establish that recommendation event logs underpin that evaluation.
+% This replacement keeps the stated logging capability and removes that claim.
+It also logs which recommendations were shown and the feedback they
+received, supporting future evaluation of recommendation use.
+
+% 7. SECTION 6, PAGE 4: recommended narrowing of the Fink citation.
+% Replace the sentence starting "Swiping is known to give...".
+In Fink's comparison of four onboarding methods for leisure-activity
+recommendations, swiping achieved the highest usability and completion
+rate but the least accurate preference profiles~\cite{fink2025choice};
+the six-step scale is our attempt to keep the speed while recovering
+some precision.
+
+% 8. BIBLIOGRAPHY: keep ONE copy of these commands where the bibliography
+% currently appears. Upload the accompanying file as references.bib.
+% If retaining another filename, change the argument of \bibliography.
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{references}
+
+% OPTIONAL: the following citations are currently unused.
+% Use the first only if the reported rank blend used reciprocal-rank fusion.
+% Do not add a citation merely to make an unused bibliography entry appear.
+
+% SECTION 5.2: optional replacement for the final rank-blend sentence.
+A separate experiment on new held-out users tested a weighted, tie-aware
+variant of reciprocal-rank fusion~\cite{cormack2009rrf} and found no gain
+from combining the similarity-based model with conditional neighbours
+(NDCG@5 0.5173 versus 0.5189 for conditional alone).
+
+% SECTION 5.3: optional support for the offline-evaluation limitation.
+Historical ratings reflect exposure and self-selection~\cite{schnabel2016recommendations};
+recovering recorded likes therefore does not establish live discovery
+or enjoyment.

@@ -1,0 +1,46 @@
+CineMatch reference placement - 27 November 2026
+
+Use references.bib as the combined file. It includes all five entries from
+model_references.bib, plus the matrix-factorisation paper and three official
+software references. Keep any unrelated references already in your project.
+Do not load both files together without removing duplicate entries.
+
+RESEARCH PAPERS
+sarwar2001item            Section 3.5: item-based collaborative filtering.
+harper2015movielens       Section 3.3/3.5: MovieLens dataset.
+jarvelin2002cumulated     Section 4.2: first definition of NDCG.
+koren2009matrix           Section 4.2: original matrix-factorisation model.
+cormack2009rrf            Section 4.2: weighted reciprocal-rank fusion.
+schnabel2016recommendations  Section 4.3/Discussion: exposure/self-selection bias.
+
+OFFICIAL SOFTWARE DOCUMENTATION
+tmdb                     Section 3.3: TMDB API.
+supabase                 Section 3.3: row-level security and user-specific access.
+swiftui                  Section 3.3: SwiftUI framework.
+
+Example citations
+  item-based collaborative filtering~\cite{sarwar2001item}
+  MovieLens32M~\cite{harper2015movielens}
+  NDCG@5~\cite{jarvelin2002cumulated}
+  matrix factorisation~\cite{koren2009matrix}
+  weighted reciprocal-rank fusion~\cite{cormack2009rrf}
+  exposure and self-selection bias~\cite{schnabel2016recommendations}
+  TMDB~\cite{tmdb}
+  Supabase~\cite{supabase}
+  SwiftUI~\cite{swiftui}
+
+Use a citation where its claim actually appears. Only cited entries will print.
+No manual reference numbering, separate References heading or forced page break
+is necessary. Do not add a BibLaTeX/biber setup alongside this BibTeX setup.
+The standard ACM template uses ACM-Reference-Format and generates the heading.
+
+Scholarly scope
+Sarwar describes the algorithm family, not our exact conditional/shrinkage formula.
+Koren supports the original factorisation approach, not its measured CineMatch score.
+Cormack describes reciprocal-rank fusion; our weighted/tie-aware variant is an adaptation.
+Schnabel supports the bias discussion; we did not implement their debiasing method.
+Our own benchmark results remain supported by Section 4.2 and the saved experiment records.
+
+Bibliographic metadata and URLs were checked against primary publication records
+and official documentation. n.d. means no publication date was established for
+the documentation page; 27 November 2026 is its access date.

@@ -1,0 +1,75 @@
+% Remaining repairs for CineMatch_Paper (3).pdf, reviewed 27 November 2026.
+% All four previously broken literature citations now resolve.
+% The Discussion reference to Section 5.1 also resolves.
+% Apply the snippets at their stated locations; do NOT \input this whole file.
+% These are source-edit instructions. The report itself has not been rebuilt.
+
+% REQUIRED 1: page 2, Section 4.3, sentence beginning "It also logs...".
+% Replace the complete sentence ending "evaluation in Section ??" with:
+It also logs which recommendations were shown and the feedback they
+received, supporting future evaluation of recommendation use.
+% Rationale: the report describes a questionnaire and offline benchmark.
+% Neither those sections nor the new survey appendix establish an evaluation
+% based on logged recommendation events. If logs were actually analysed,
+% instead describe that analysis and point to its real section.
+
+% REQUIRED 2: page 3, Section 5.2, final sentence before the stray "Figure 3.".
+Results for the same held-out users are summarized in
+Figure~\ref{fig:model-comparison}.
+
+% Place the following immediately AFTER the EXISTING caption of the
+% model-comparison chart, currently Figure 3 on page 4:
+\label{fig:model-comparison}
+
+% Delete the separate "Figure 3." line at the bottom of page 3 if it is
+% accidental source text. Keep the actual figure and its caption.
+
+% REQUIRED 3: page 7, Figure 4. Replace its existing caption with:
+\caption{The final CineMatch app after the last test iteration. Compared
+with the early exploration in Figure~\ref{fig:onboarding-approaches},
+onboarding combines swiping with the five-point scale and a tutorial,
+and recommendations are led by a single Tonight's Pick.}
+
+% Place the following immediately AFTER the EXISTING main caption of the
+% early onboarding screenshots, currently Figure 2 on page 3:
+\label{fig:onboarding-approaches}
+
+% If the figures already have valid labels, reuse those labels in the ref
+% commands instead. Define each label only once, after the main caption,
+% not after a subfigure caption. The exact current labels cannot be read
+% from the supplied PDF.
+
+% BIBLIOGRAPHY METADATA
+% The reference list is unchanged from CineMatch_Paper (2).pdf. Replace the
+% bibliography with references.bib in this folder to include the verified
+% DOI, issue/page-count and access-date additions, then rebuild.
+% Preserve the existing single ACM bibliography configuration:
+% \bibliographystyle{ACM-Reference-Format}
+% \bibliography{references}
+
+% RECOMMENDED CITATION-SCOPE EDIT: page 4, Section 6.
+% Replace the sentence starting "Swiping is known to give..." with:
+In Fink's comparison of four onboarding methods for leisure-activity
+recommendations, swiping achieved the highest usability and completion
+rate but the least accurate preference profiles~\cite{fink2025choice};
+the six-step scale is our attempt to keep the speed while recovering
+some precision.
+
+% RECOMMENDED APPENDIX REFERENCE: the new survey appears on pages 8--12.
+% Give that material a numbered appendix section in the existing appendix
+% structure, for example (do not add a second \appendix command):
+\section{Survey Responses}
+\label{app:survey}
+
+% Then add this sentence in Section 5.1 after introducing the questionnaire:
+The questionnaire and participant responses are provided in
+Appendix~\ref{app:survey}.
+
+% RECOMMENDED CAPTION CLEANUP: Table 3 on page 6 calls itself "Appendix A.
+% Model Breakdowns", although Appendix A is titled "Final App". A minimal
+% replacement caption that removes the conflicting appendix label is:
+\caption{Model breakdown: similarity-based model. Summary of the
+content- and audience-based recommender.}
+
+% Recompile after applying the changes. This review found no unresolved
+% bibliography citations and three unresolved internal references in v3.

@@ -1,0 +1,16 @@
+% Short replacements/additions for Section 4.2, not a new results section.
+
+% Add the metric citation to its first definition:
+NDCG@5~\cite{jarvelin2002cumulated} rewards hidden liked films more when
+they appear near the top of the five recommendations.
+
+% Replace the existing final sentence about the blend experiment:
+A weighted, tie-aware variant of reciprocal-rank fusion~\cite{cormack2009rrf}
+was selected on validation users and tested on 2,000 newly reserved users
+with fifteen positive opinions. The best nonzero blend did not improve
+conditional neighbours (NDCG@5 0.5173 versus 0.5189; paired difference
+$-0.00157$, 95\% bootstrap interval $[-0.00264,-0.00050]$).
+
+% Optional literature support for the existing offline-evaluation limitation:
+Historical ratings reflect exposure and self-selection~\cite{schnabel2016recommendations};
+recovering recorded likes therefore does not establish live discovery or enjoyment.

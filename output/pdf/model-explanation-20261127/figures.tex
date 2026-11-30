@@ -1,0 +1,26 @@
+% Recommended figure: place in Section 4.2; replace Table 3 to avoid duplication.
+% Put the figure PDFs beside your main .tex file, or adjust these relative paths.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{matched_models.pdf}
+  \caption{Matched comparison after five positive opinions (2,000 held-out
+  users; 3,788 films). (a) Conditional neighbours recover more recorded likes.
+  (b) The similarity-based model exposes more films and returns fewer recorded
+  low ratings ($\leq 2$). Unrated films earn no recovery credit but are not
+  counted as dislikes; broader exposure does not establish greater enjoyment.}
+  \label{fig:matched-models}
+\end{figure*}
+
+% OPTIONAL: keep this second figure in an appendix when space is limited.
+% It deliberately separates validation selection from fresh confirmation.
+% \begin{figure*}[t]
+%   \centering
+%   \includegraphics[width=\textwidth]{blend_validation_confirmation.pdf}
+%   \caption{Weighted reciprocal-rank fusion with fifteen positive opinions.
+%   (a) None of eight nonzero blends improves validation NDCG@5; the best
+%   challenger assigns 2.5\% weight to the similarity-based model.
+%   (b) Its frozen evaluation on 2,000 newly reserved users yields a small
+%   negative difference, with a paired 95\% bootstrap interval below zero.
+%   These are separate cohorts; the lines do not track user progress.}
+%   \label{fig:rank-blend}
+% \end{figure*}
